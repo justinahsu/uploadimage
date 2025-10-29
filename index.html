@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>圖片上傳預覽</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>圖片上傳預覽</h1>
+    </header>
+
+    <main class="container">
+      <section class="uploader" id="dropzone" aria-label="圖片上傳區">
+        <input id="fileInput" class="visually-hidden" type="file" accept="image/*" multiple aria-label="選擇圖片" />
+        <div class="uploader-inner">
+          <button id="chooseBtn" class="btn" type="button" aria-label="選擇圖片">選擇圖片</button>
+          <p class="hint">或拖放圖片到此處</p>
+        </div>
+      </section>
+
+      <section aria-live="polite" class="preview-section">
+        <div class="preview-grid" id="previewGrid" aria-label="圖片預覽區"></div>
+      </section>
+    </main>
+
+    <template id="cardTemplate">
+      <article class="card">
+        <div class="thumb-wrap">
+          <img class="thumb" alt="已上傳圖片預覽" />
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-light btn-sm" data-action="download" type="button">下載</button>
+          <button class="btn btn-danger btn-sm" data-action="remove" type="button">刪除</button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
+
